@@ -1,0 +1,108 @@
+ID,Título do caso de teste,Etapas do teste,Dados do teste (corpo da solicitação),Resultado esperado,Resultado real,Status,Link para o relatório de bug
+Requisito 1: /api/v1/kits/:id/products,,,,,,,
+1,Adicionar produtos existentes a um kit,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit existente na URL e um ID de produto no corpo da solicitação.,"Path params: id=2 
+{
+ ""productsList"": [
+ {
+ ""id"": 1,
+ ""quantity"":
+ 2
+ }
+ ]
+ }",200 OK ,200 OK ,APROVADO,
+2,Adcionar 1 produto ao kit,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit existente na URL e um ID de  1 produto no corpo da solicitação.,"Path params: id=2 
+{
+ ""productsList"": [
+ {
+ ""id"": 1,
+ ""quantity"":
+1 }
+ ]
+ }",200ok,200ok,APROVADO,
+3,Adcionar 30 produtos ao kit(limite maximo),1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit existente na URL e um ID de  30 produtos no corpo da solicitação.,"Path params: id=2 
+{
+ ""productsList"": [
+ {
+ ""id"": 30;
+ ""quantity"":
+1 }
+ ]
+ }",200ok,2000ok,APROVADO,
+4,Adcionar 31 produtos ao kit(limitre maximo),1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit existente na URL e um ID de  31 produtos no corpo da solicitação.,"Path params: id=2 
+{
+ ""productsList"": [
+ {
+ ""id"": 31;
+ ""quantity"":
+1 }
+ ]
+ }",400 bad request,400 bad request,APROVADO,
+5,Adcionar produtos a um kit inesistente,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit inexistente na URL,"Path params: id=999999{
+ ""productsList"": [ 
+ ""id"": 1;
+ ""quantity"":
+1 }
+ ]
+ }",400bad Request,400Bad Request,APROVADO,
+6,Enviar productsListvazia ,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit inexistente na URL e lista de produtos vazio no corpo ,"Path params: id=2{
+ ""productsList"": [ } }
+ ""id"": 1;
+ ""quantity"":
+1 }
+ ]
+ }",400BadRequest,500 intermal sever,REPROVADO, https://cnt-ea9a4fca-445a-478e-8d4d-a065d7888dfa.containerhub.tripleten-services.com/api/v1/kits
+7,Enviar sem o campo productsLit,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de kit inexistente na URL e lista de produtos vazio no corpo ,"Path params: id=2{
+ ""productsList"": [ } }
+ ""id"": 1;
+ ""quantity"":
+1 }
+ ]
+ }",400BadRequest,500 intermal sever,REPROVADO, https://cnt-ea9a4fca-445a-478e-8d4d-a065d7888dfa.containerhub.tripleten-services.com/api/v1/kits
+8,Vereficar entrega com dados validos (faixa1:1 item 1 kg,1. Envie uma solicitação POST para/api/v1/ordersdelivery /:id/1 item e 1kg.,"{""deliveryTime"":9,""produtctsWeight"":1}",200ok ,200ok,APROVADO,
+9,"Verificar entrega no limite maximo da faixa 1(9 itens,3kg)",1. Envie uma solicitação POST para/api/v1/ordersdelivery /:id/ 9 item e 3kg.,"{""deliveryTime"":9,produtcscount""produtctsWeight"":3}","200ok ,""clientedeliverycost""0;""hostdelivery:5;""islpossibille tode liver :true","200ok ,""clientedeliverycost""0;""hostdelivery:5;""islpossibille tode liver :true",APROVADO,
+10,Adcionar pòroduto com ID enexistente na lista de produtos ,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de produtos inexistente no corpo,"Path params: id= 2()999999{
+ ""productsList"": [ 
+ ""id"": 1;
+ ""quantity"":
+1 }
+ ]
+ }",400badrequest,200ok produto adcionado  sem dados (apenas quanty),REPROVADO,
+11,Adcionar produto com quanty 0,1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de produtos inexistente no corpo,"Path params: id= 2{
+ ""productsList"": [ 
+ ""id"": 1;
+ ""quantity"":
+0}
+ ]
+ }",404not found,"200ok ,produto adcionado (apenas quantity",REPROVADO,
+12,Adcionar 29 produtos ao kit (um abixo do limite),1. Envie uma solicitação POST para /api/v1/kits/:id/products com um ID de 29 produtos no corpo,"Path params: id= 2{
+ ""productsList"": [ 
+ ""id"": 1;
+ ""quantity"":
+29}
+ ]
+ } quanitity1",200ok ,200ok,APROVADO,
+13,"Verificar entrega com dados validos (faixa2:10itens 3,1kg)",1. Envie uma solicitação POST para/api/v1/ordersdelivery /:id/ 10 itens e 3.1 kg.,"{""deliveryTime"":10,""produtctsWeight"":3}",200ok,200ok,APROVADO,
+14,"Vereficar entrega no limite maximo da faixa 2(15 itens,6 kg)",1. Envie uma solicitação POST para/api/v1/ordersdelivery /:id/ 15 itens e 6 kg.,"{""deliveryTime"":15,""produtctsWeight"":6",200ok,200ok,APROVADO,
+15,Vereficar entrega acima do limite de itens (16itens),1. Envie uma solicitação POST para/api/v1/ordersdelivery /:id/ 16 itens ,"{""deliveryTime"":9productiscount""15,""produtctsWeight"":3}","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver true","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver true",REPROVADO,
+16,Verificar entrega acima do limite de peso (6.1kg),1. Envie uma solicitação POST para/api/v1/ordersdelivery com peso acima do limite ,"{""deliveryTime"":9productiscount""10""produtctsWeight"":6.1}","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver true","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver true",REPROVADO,
+17,Verififcar entrega fora do horario (antes do inicio:7),1. Envie uma solicitação POST para/api/v1/ordersdelivery com horario antes do permitido,"{""deliveryTime"":7productiscount""5""produtctsWeight"":2}","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver false","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver ",REPROVADO,
+18,Verificar entrega fora do horario (depois do fim23),1. Envie uma solicitação POST para/api/v1/ordersdelivery depois do  horario permitido,"{""deliveryTime"":23productiscount""5""produtctsWeight"":2}","200ok""clientdeliverycost""9,hostdeliverycost:5islpossibletodelver false","200ok ""istltPossiblibleToDeliver""true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+19,Verificar entrega no li ite do horario inicio (horario8),1. Envie uma solicitação POST para/api/v1/ordersdelivery inicio do  horario permitido,"{""deliveryTime"":8productiscount""5""produtctsWeight"":2}","200ok""clientdeliverycost""0,hostdeliverycost:3islpossibletodelver true","200ok""clientdeliverycost""5 siltpossibletodeliver""true ",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+20,Verificar entrega fora do horario fim (horario22),1. Envie uma solicitação POST para/api/v1/ordersdelivery fim do  horario permitido,"{""deliveryTime"":22productiscount""5""produtctsWeight"":2}","200ok""clientdeliverycost""0,hostdeliverycost:3islpossibletodelver true","200ok""clientdeliverycost""0,hostdeliverycost:3islpossibletodelver true",APROVADO,
+21,Verificar entrega com 0 itens e 0 peso ,1. Envie uma solicitação POST para/api/v1/ordersdelivery sem campo deliver com 0 itens e 0 peso ,"{""deliveryTime"":9productiscount""0""produtctsWeight"":0}","200ok""clientdeliverycost""0,hostdeliverycost:3islpossibletodelver true","200ok""clientdeliverycost""0,islpossibletodelver true",APROVADO,
+22,Verificar resposta ao enviar request sem campo deliverytime  ,1. Envie uma solicitação POST para/api/v1/ordersdelivery sem campo deliverytime no body,"{5productiscount""produtctsWeight2""}",400 badreqest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+23,Verificar resposta ao inviar request sem 0 no campo productscount,1. Envie uma solicitação POST para/api/v1/ordersdelivery sem campo productscount no body,"{deliverytime9""produtctsWeight2""}",400 badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+24,Verificar respostas ao enviar request sem 0 no campo productsWeight,1. Envie uma solicitação POST para/api/v1/ordersdelivery sem campo productsWeight no body,"{deliverytime9""produtctsacount5""}",400 badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+25,Verificar resposta ao enviar request com o body vazio,1. Envie uma solicitação POST para/api/v1/ordersdelivery com o body vazio,{},400 badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+26,Verificar resposta ao enviar request sem o body ,1. Envie uma solicitação POST para/api/v1/ordersdelivery sem nenhum body,(sem body),400badrequst,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+27,verificar resposta ao enviar productscount com valor negativo (-1),1. Envie uma solicitação POST para/api/v1/ordersdelivery productscount negativo,"{deliverytime9""produtctsacount-1""productsweight2""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+28,verificar resposta ao enviar productsweight com valor negativo (-1),1. Envie uma solicitação POST para/api/v1/ordersdelivery productsweight negativo,"{deliverytime9""produtctsacount-1""productsweight2""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+29,verificar resposta ao enviar productscount como texto,1. Envie uma solicitação POST para/api/v1/ordersdelivery productscount como texto,"{deliverytime9""produtctsacount abc""productsweight2""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+30,verificar resposta ao enviar productsweight como texto,1. Envie uma solicitação POST para/api/v1/ordersdelivery productsweight como texto,"{deliverytime9""produtctsacount 2""productsweightabc""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+31,verificar resposta ao enviar deliverytime como texto,1. Envie uma solicitação POST para/api/v1/ordersdelivery deliverytime como texto,"{deliverytimeabc""produtctsacount 2""productsweight2""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+32,Verificar resposta ao enviar todos os campos com nula,1. Envie uma solicitação POST para/api/v1/ordersdelivery com valores nula,"{deliverytime""produtctsacount ""productsweight""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+33,"Verificar resposta ao enviar productsacount com fraçao(2,5)",1. Envie uma solicitação POST para/api/v1/ordersdelivery com productsacount fracionado,"{deliverytime9""produtctsacount 2,5""productsweight2""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+34,Verificar resposta ao enviar valores extremamente grande 99999999,1. Envie uma solicitação POST para/api/v1/ordersdelivery com valores muito alto ,"{deliverytime9""produtctsacount 99999999""productsweight99999""}",400badrequest,"200name ok""clientdeliverycost""5 siltpossibletodeliver""t true",REPROVADO,PROJETO 4 - Fernanda Gomes's Workspace
+35,,,,,,,
+36,,,,,,,
+37,,,,,,,
